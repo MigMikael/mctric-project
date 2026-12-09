@@ -35,10 +35,13 @@ class ManagementController extends Controller
             $q->where(function ($sub) use ($query) {
                 $sub->where('first_name', 'like', "%{$query}%")
                     ->orWhere('last_name', 'like', "%{$query}%")
-                    ->orWhereRaw("CONCAT(first_name, ' ', last_name) LIKE ?", ["%{$query}%"]);
+                    ->orWhere('first_name_th', 'like', "%{$query}%")
+                    ->orWhere('last_name_th', 'like', "%{$query}%")
+                    ->orWhereRaw("CONCAT(first_name, ' ', last_name) LIKE ?", ["%{$query}%"])
+                    ->orWhereRaw("CONCAT(first_name_th, ' ', last_name_th) LIKE ?", ["%{$query}%"]);
             });
         })
-            ->paginate(9)
+            ->paginate(10)
             ->appends(['query' => $query]);
 
         return view('dashboard', [

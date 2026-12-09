@@ -41,13 +41,13 @@ class HomeController extends Controller
 
     public function dashboard()
     {
-        $businesses = Business::paginate(9);
-        $clients = Clients::paginate(9);
-        $awards = Awards::paginate(9);
-        $careers = Careers::paginate(9);
-        $managements = Management::paginate(9);
-        $news = News::paginate(9);
-        $users = User::all();
+        $businesses = Business::paginate(10);
+        $clients = Clients::paginate(10);
+        $awards = Awards::paginate(10);
+        $careers = Careers::paginate(10);
+        $managements = Management::paginate(10);
+        $news = News::paginate(10);
+        $users = User::paginate(10);
         return view('dashboard', [
             'businesses' => $businesses,
             'clients' => $clients,
@@ -81,7 +81,7 @@ class HomeController extends Controller
     public function dashboardBusinesses()
     {
         $businesses = Business::orderBy('created_at', 'desc')
-            ->paginate(9);
+            ->paginate(10);
         return view('dashboard', [
             'businesses' => $businesses,
             'clients' => [],
@@ -100,7 +100,7 @@ class HomeController extends Controller
     public function dashboardCareers()
     {
         $careers = Careers::orderBy('created_at', 'desc')
-            ->paginate(9);
+            ->paginate(10);
         return view('dashboard', [
             'businesses' => [],
             'clients' => [],
@@ -119,7 +119,7 @@ class HomeController extends Controller
     public function dashboardClients()
     {
         $clients = Clients::orderBy('created_at', 'desc')
-            ->paginate(9);
+            ->paginate(10);
         return view('dashboard', [
             'businesses' => [],
             'clients' => $clients,
@@ -138,7 +138,7 @@ class HomeController extends Controller
     public function dashboardAwards()
     {
         $awards = Awards::orderBy('created_at', 'desc')
-            ->paginate(9);
+            ->paginate(10);
         return view('dashboard', [
             'businesses' => [],
             'clients' => [],
@@ -157,7 +157,7 @@ class HomeController extends Controller
     public function dashboardManagements()
     {
         $managements = Management::orderBy('priority', 'asc')
-            ->paginate(9);
+            ->paginate(10);
         return view('dashboard', [
             'businesses' => [],
             'clients' => [],
@@ -176,7 +176,7 @@ class HomeController extends Controller
     public function dashboardNews()
     {
         $news = News::orderBy('created_at', 'desc')
-            ->paginate(9);
+            ->paginate(10);
         return view('dashboard', [
             'businesses' => [],
             'clients' => [],
@@ -195,7 +195,7 @@ class HomeController extends Controller
     public function dashboardUsers()
     {
         $users = User::orderBy('created_at', 'desc')
-            ->paginate(9);
+            ->paginate(10);
         return view('dashboard', [
             'businesses' => [],
             'clients' => [],

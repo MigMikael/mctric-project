@@ -20,7 +20,7 @@ class UsersController extends Controller
         $users = User::where("name", "like", "%" . $query . "%")
             ->orWhere("email", "like", "%" . $query . "%")
             ->orderBy('created_at', 'desc')
-            ->paginate(9)
+            ->paginate(10)
             ->appends(['query' => $query]);
 
         return view('dashboard', [

@@ -83,7 +83,7 @@ return [
 
         'newsHeading' => 'ข่าวสารบริษัท',
 
-        'managementTeamHeading' => 'คณะกรรมการบริษัท',
+        'managementTeamHeading' => 'คณะผู้บริหาร',
 
         'contactHeading' => 'ติดต่อเรา',
         'contactAddress' => 'ที่อยู่',

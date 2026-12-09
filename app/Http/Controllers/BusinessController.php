@@ -51,8 +51,8 @@ class BusinessController extends Controller
     public function index()
     {
         $businesses = Business::where('display', true)
-                    ->orderBy('priority', 'desc')
-                    ->get();
+            ->orderBy('priority', 'desc')
+            ->get();
         return response(view('business.index', [
             'businesses' => $businesses
         ]));
@@ -108,8 +108,7 @@ class BusinessController extends Controller
         $heading_status = "";
         if ($status == "work_in_process") {
             $heading_status = "messages.status.workInProgress";
-        }
-        else if ($status == "complete") {
+        } else if ($status == "complete") {
             $heading_status = "messages.status.complete";
         }
 
@@ -164,10 +163,10 @@ class BusinessController extends Controller
     public function search(Request $request)
     {
         $query = $request->query('query');
-        $businesses = Business::where("name", "like", "%".$query."%")
-                    ->orderBy('created_at', 'desc')
-                    ->paginate(9)
-                    ->appends(['query' => $query]);
+        $businesses = Business::where("name", "like", "%" . $query . "%")
+            ->orderBy('created_at', 'desc')
+            ->paginate(10)
+            ->appends(['query' => $query]);
         return view('dashboard', [
             'businesses' => $businesses,
             'clients' => [],
@@ -188,7 +187,7 @@ class BusinessController extends Controller
         $request = $request->all();
         $query = $request['query'];
 
-        return redirect("/businesses/search?query=".$query);
+        return redirect("/businesses/search?query=" . $query);
     }
 
     public function sort()
@@ -266,37 +265,39 @@ class BusinessController extends Controller
         $business = Business::create($business);
 
         foreach ($categories as $category) {
-			if(!empty($business) && !empty($category)) {
-				$business_category = [
-					'business_id' => $business->id,
-					'category_id' => intval($category)
-				];
-				BusinessCategory::create($business_category);
-			}
+            if (!empty($business) && !empty($category)) {
+                $business_category = [
+                    'business_id' => $business->id,
+                    'category_id' => intval($category)
+                ];
+                BusinessCategory::create($business_category);
+            }
         }
 
-//        if ($request->hasFile('images')) {
-//            $files = $request->file('images');
-//            foreach ($files as $file) {
-//                $image = $this->storeImage($file, "");
-//                $business_image = [
-//                    'business_id' => $business->id,
-//                    'image_id' => $image->id
-//                ];
-//                BusinessImage::create($business_image);
-//            }
-//        }
+        /*
+        if ($request->hasFile('images')) {
+            $files = $request->file('images');
+            foreach ($files as $file) {
+                $image = $this->storeImage($file, "");
+                $business_image = [
+                    'business_id' => $business->id,
+                    'image_id' => $image->id
+                ];
+                BusinessImage::create($business_image);
+            }
+        }
+        */
 
         $images_ids = explode(",", $images);
         foreach ($images_ids as $id) {
             // $image = Image::find($id);
-			if(!empty($business) && !empty($id)) {
-				$business_image = [
-					'business_id' => $business->id,
-					'image_id' => $id
-				];
-				BusinessImage::create($business_image);
-			}
+            if (!empty($business) && !empty($id)) {
+                $business_image = [
+                    'business_id' => $business->id,
+                    'image_id' => $id
+                ];
+                BusinessImage::create($business_image);
+            }
         }
 
         //return redirect()->action("BusinessController@filter", ['category' => $business->category]);
@@ -311,8 +312,14 @@ class BusinessController extends Controller
      */
     public function show($id)
     {
-        //$business = Business::findOrFail($id);
-        $business = Business::where('display', true)->findOrFail($id);
+        $query = Business::query();
+
+        // ผู้เข้าชมทั่วไปดูได้เฉพาะรายการที่เผยแพร่
+        if (!auth()->check()) {
+            $query->where('display', true);
+        }
+
+        $business = $query->findOrFail($id);
         $business->images;
 
         //return $business;
@@ -357,19 +364,21 @@ class BusinessController extends Controller
             $updateBusiness['cover_image'] = $cover_image->id;
         }
 
-//        if ($request->hasFile('images')) {
-//            BusinessImage::where('business_id', '=', $business->id)->delete();
-//            $files = $request->file('images');
-//            foreach ($files as $file) {
-//                $image = $this->storeImage($file, "");
-//                $business_image = [
-//                    'business_id' => $business->id,
-//                    'image_id' => $image->id
-//                ];
-//                BusinessImage::create($business_image);
-//                Log::info("Store success here");
-//            }
-//        }
+        /*
+        if ($request->hasFile('images')) {
+            BusinessImage::where('business_id', '=', $business->id)->delete();
+            $files = $request->file('images');
+            foreach ($files as $file) {
+                $image = $this->storeImage($file, "");
+                $business_image = [
+                    'business_id' => $business->id,
+                    'image_id' => $image->id
+                ];
+                BusinessImage::create($business_image);
+            }
+        }
+        */
+
         $images = $updateBusiness['images'];
         unset($updateBusiness['images']);
 
@@ -383,13 +392,13 @@ class BusinessController extends Controller
             if (!is_null($images)) {
                 foreach ($images_ids as $id) {
                     $image = Image::find($id);
-					if(!empty($business) && !empty($image)) {
-						$business_image = [
-							'business_id' => $business->id,
-							'image_id' => $image->id
-						];
-						BusinessImage::create($business_image);
-					}
+                    if (!empty($business) && !empty($image)) {
+                        $business_image = [
+                            'business_id' => $business->id,
+                            'image_id' => $image->id
+                        ];
+                        BusinessImage::create($business_image);
+                    }
                 }
             }
         }

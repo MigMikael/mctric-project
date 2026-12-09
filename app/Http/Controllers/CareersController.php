@@ -29,7 +29,7 @@ class CareersController extends Controller
         $query = $request->query('query');
         $careers = Careers::where("name", "like", "%".$query."%")
                 ->orderBy('created_at', 'desc')
-                ->paginate(9)
+                ->paginate(10)
                 ->appends(['query' => $query]);
         return view('dashboard', [
             'businesses' => [],

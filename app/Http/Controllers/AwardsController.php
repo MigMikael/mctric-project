@@ -27,7 +27,7 @@ class AwardsController extends Controller
         $query = $request->query('query');
         $awards = Awards::where("name", "like", "%".$query."%")
                 ->orderBy('created_at', 'desc')
-                ->paginate(9)
+                ->paginate(10)
                 ->appends(['query' => $query]);
         return view('dashboard', [
             'businesses' => [],

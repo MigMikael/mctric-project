@@ -41,7 +41,7 @@ class ClientsController extends Controller
         $query = $request->query('query');
 
         $clients = Clients::where("name", "like", "%" . $query . "%")
-            ->paginate(9)
+            ->paginate(10)
             ->appends(['query' => $query]);
 
         return view('dashboard', [

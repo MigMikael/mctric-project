@@ -29,7 +29,7 @@ class NewsController extends Controller
         $query = $request->query('query');
 
         $news = News::where("title", "like", "%" . $query . "%")
-            ->paginate(9)
+            ->paginate(10)
             ->appends(['query' => $query]);
 
         return view('dashboard', [
@@ -57,9 +57,13 @@ class NewsController extends Controller
 
     public function show($slug)
     {
-        $newsItem = News::where('display', true)
-            ->where('slug', $slug)
-            ->firstOrFail();
+        $query = News::where('slug', $slug);
+
+        if (!auth()->check()) {
+            $query->where('display', true);
+        }
+
+        $newsItem = $query->firstOrFail();
 
         return view('news.show', ['newsItem' => $newsItem]);
     }
