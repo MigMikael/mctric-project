@@ -4,7 +4,7 @@
      * No additional controller variables are required.
      */
     $dashboardMenus = [
-        'summary' => [
+        'overview' => [
             'label' => 'ภาพรวม',
             'icon' => 'fas fa-chart-pie',
         ],
@@ -33,6 +33,11 @@
             'icon' => 'fas fa-user-tie',
             'description' => 'จัดการข้อมูลและลำดับการแสดงคณะผู้บริหาร',
         ],
+        'board-directors' => [
+            'label' => 'คณะกรรมการบริษัท',
+            'icon' => 'fas fa-user-tie',
+            'description' => 'จัดการข้อมูลและลำดับการแสดงคณะกรรมการบริษัท',
+        ],
         'news' => [
             'label' => 'ข่าวสาร',
             'icon' => 'fas fa-newspaper',
@@ -49,6 +54,10 @@
      * Resolve the current section from the existing backend value,
      * then fall back to the current URL.
      */
+    if (($activeTab ?? null) === 'boardDirectors') {
+        $activeTab = 'board-directors';
+    }
+
     $dashboardSection =
         isset($activeTab) && is_string($activeTab) && array_key_exists($activeTab, $dashboardMenus) ? $activeTab : null;
 
@@ -57,7 +66,7 @@
             if (
                 request()->is('dashboard/' . $key) ||
                 request()->is('dashboard/' . $key . '/*') ||
-                ($key !== 'summary' && request()->is($key . '/search'))
+                ($key !== 'overview' && request()->is($key . '/search'))
             ) {
                 $dashboardSection = $key;
                 break;
@@ -65,7 +74,7 @@
         }
     }
 
-    $dashboardSection = $dashboardSection ?? 'summary';
+    $dashboardSection = $dashboardSection ?? 'overview';
     $dashboardCurrent = $dashboardMenus[$dashboardSection];
 
     /*
@@ -80,6 +89,7 @@
         'clients' => 'image_id',
         'awards' => 'image_id',
         'managements' => 'image_id',
+        'board-directors' => 'image_id',
         'news' => 'cover_image_id',
     ];
     $dashboardImageField = $dashboardImageFields[$dashboardSection] ?? null;
@@ -100,6 +110,9 @@
         case 'managements':
             $dashboardRows = $managements ?? [];
             break;
+        case 'board-directors':
+            $dashboardRows = $boardDirectors ?? [];
+            break;
         case 'news':
             $dashboardRows = $news ?? [];
             break;
@@ -115,7 +128,7 @@
     $dashboardSearch = $search ?? request()->query('query', '');
     $dashboardSearch = is_scalar($dashboardSearch) ? (string) $dashboardSearch : '';
 
-    $dashboardCanSort = $dashboardSection === 'managements';
+    $dashboardCanSort = in_array($dashboardSection, ['managements', 'board-directors'], true);
 
     $dashboardHasPagination =
         is_object($dashboardRows) &&
@@ -149,7 +162,7 @@
     <button class="bo-overlay" type="button" aria-label="ปิดเมนู" tabindex="-1" data-close-menu></button>
 
     <aside class="bo-sidebar" id="dashboard-sidebar" aria-label="เมนูหลัก">
-        <a class="bo-brand" href="{{ url('/dashboard/summary') }}">
+        <a class="bo-brand" href="{{ url('/dashboard/overview') }}">
             <img class="bo-brand-logo" src="{{ asset('image/logo.png') }}" alt="McTRIC">
             <span>
                 <strong>McTRIC</strong>
@@ -218,7 +231,7 @@
                     </p>
                 </div>
 
-                @if ($dashboardSection !== 'summary')
+                @if ($dashboardSection !== 'overview')
                     <div class="bo-actions">
                         @if ($dashboardCanSort)
                             <a class="bo-button" href="{{ url('/' . $dashboardSection . '/sort') }}">
@@ -254,8 +267,8 @@
                 </div>
             @endif
 
-            @if ($dashboardSection === 'summary')
-                {{-- Only summary data is accessed in this branch. --}}
+            @if ($dashboardSection === 'overview')
+                {{-- Only overview data is accessed in this branch. --}}
                 <div class="bo-stats">
                     <a class="bo-stat" href="{{ url('/dashboard/businesses/status/work_in_process') }}">
                         <div class="bo-stat-label">
@@ -287,7 +300,7 @@
                 @if (!isset($inProgressCount) || !isset($completeCount))
                     <p class="bo-record-meta">
                         ยังไม่มีข้อมูลสรุปสำหรับหน้านี้
-                        <a href="{{ url('/dashboard/summary') }}">
+                        <a href="{{ url('/dashboard/overview') }}">
                             เปิดหน้าภาพรวม
                         </a>
                     </p>
@@ -300,7 +313,7 @@
 
                     <div class="bo-quick-links">
                         @foreach ($dashboardMenus as $key => $menu)
-                            @if ($key !== 'summary')
+                            @if ($key !== 'overview')
                                 <a class="bo-quick-link" href="{{ url('/dashboard/' . $key) }}">
                                     <span class="bo-quick-icon" aria-hidden="true">
                                         <i class="{{ $menu['icon'] }}"></i>
@@ -369,7 +382,7 @@
                                                 data_get($dashboardRow, 'position') ?:
                                                 'รายการ #' . $recordId;
 
-                                            if ($dashboardSection === 'managements') {
+                                            if (in_array($dashboardSection, ['managements', 'board-directors'], true)) {
                                                 $useThaiName = app()->getLocale() === 'th'
                                                     && filled(data_get($dashboardRow, 'first_name_th'))
                                                     && filled(data_get($dashboardRow, 'last_name_th'));
@@ -410,6 +423,8 @@
                                                 $recordViewUrl = url('/news/' . data_get($dashboardRow, 'slug'));
                                             } elseif ($dashboardSection === 'managements') {
                                                 $recordViewUrl = url('/about') . '#management-heading';
+                                            } elseif ($dashboardSection === 'board-directors') {
+                                                $recordViewUrl = url('/about') . '#board-director-heading';
                                             }
 
                                         @endphp

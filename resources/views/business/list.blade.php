@@ -20,7 +20,7 @@
             @if (Request::is('dashboard/businesses/status/*'))
                 <div class="back-btn-custom">
                     <button type="button" class="btn btn-primary"
-                        onclick="location.href='{{ url('dashboard/summary/') }}'">Back</button>
+                        onclick="location.href='{{ url('dashboard/overview/') }}'">Back</button>
                 </div>
             @endif
 

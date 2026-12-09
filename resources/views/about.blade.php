@@ -79,6 +79,43 @@
             </div>
         </div>
     </section>
+    <section class="bg-light py-5" aria-labelledby="board-director-heading">
+        <div class="container">
+            <h2 id="board-director-heading" class="text-center section-title mb-4">
+                {{ __('messages.home.boardDirectorHeading') }}
+            </h2>
+            <div class="row justify-content-center">
+                @foreach ($boardDirectors as $boardDirector)
+                    @php
+                        $useBoardDirectorThai =
+                            app()->getLocale() === 'th' &&
+                            filled($boardDirector->first_name_th) &&
+                            filled($boardDirector->last_name_th) &&
+                            filled($boardDirector->job_title_th);
+
+                        $boardDirectorFirstName = $useBoardDirectorThai
+                            ? $boardDirector->first_name_th
+                            : $boardDirector->first_name;
+                        $boardDirectorLastName = $useBoardDirectorThai ? $boardDirector->last_name_th : $boardDirector->last_name;
+                        $boardDirectorJobTitle = $useBoardDirectorThai ? $boardDirector->job_title_th : $boardDirector->job_title;
+                    @endphp
+                    <div class="col-6 col-md-4 col-lg-3 mb-4">
+                        <div class="text-center mb-3">
+                            @if ($boardDirector->image_id)
+                                <img class="img-fluid rounded mb-3" src="{{ url('image/show/' . $boardDirector->image_id) }}"
+                                    alt="{{ $boardDirectorFirstName }} {{ $boardDirectorLastName }}" width="600"
+                                    height="600" loading="lazy" style="width: 100%; max-width: 240px; height: auto;">
+                            @endif
+                            <h5 class="mb-1">
+                                {{ $boardDirectorFirstName }} {{ $boardDirectorLastName }}
+                            </h5>
+                            <p class="text-muted mb-0">{{ $boardDirectorJobTitle }}</p>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
     <section class="bg-light py-5" aria-labelledby="management-heading">
         <div class="container">
             <h2 id="management-heading" class="text-center section-title mb-4">
@@ -171,33 +208,33 @@
         </div>
     </section>
     <!--
-    <section class="bg-white">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-12">
-                    <h2 class="text-center section-title">{{ __('messages.home.companyAnnouncementHeading') }}</h2>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="award-wrapper text-center">
-                        <div style="padding-bottom: 50px;">
-                            <i class="fas fa-building fa-5x"></i>
-                        </div>
-                        <p>{{ __('messages.home.companyAnnouncementDescription') }}</p>
+        <section class="bg-white">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <h2 class="text-center section-title">{{ __('messages.home.companyAnnouncementHeading') }}</h2>
                     </div>
                 </div>
-            </div>
-            <div class="row document-wrapper">
-                <div class="col-md-12">
-                    <div class="text-center">
-                        <div class="mb-4">
-                            <a class="btn btn-primary" href="#" download></a>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="award-wrapper text-center">
+                            <div style="padding-bottom: 50px;">
+                                <i class="fas fa-building fa-5x"></i>
+                            </div>
+                            <p>{{ __('messages.home.companyAnnouncementDescription') }}</p>
                         </div>
                     </div>
                 </div>
+                <div class="row document-wrapper">
+                    <div class="col-md-12">
+                        <div class="text-center">
+                            <div class="mb-4">
+                                <a class="btn btn-primary" href="#" download></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-        </div>
-    </section>
--->
+        </section>
+    -->
 @endsection

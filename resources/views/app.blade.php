@@ -75,7 +75,7 @@
                     @if (Auth::check())
                         <li class="nav-item">
                             <a class="nav-link {{ request()->is('dashboard') ? 'active' : '' }}"
-                                href="{{ url('/dashboard/summary') }}">{{ __('messages.app.dashboardMenu') }}</a>
+                                href="{{ url('/dashboard/overview') }}">{{ __('messages.app.dashboardMenu') }}</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="{{ url('logout') }}"

@@ -86,6 +86,8 @@ return [
 
         'managementTeamHeading' => 'Management Team',
 
+        'boardDirectorHeading' => 'Board of Directors',
+
         'contactHeading' => 'Contact Us',
         'contactAddress' => 'Address',
         'contactAddressDesc' => '121/105 RS Tower Floor 39, Ratchadapisek Rd., Dindaeng, Bangkok 10400',

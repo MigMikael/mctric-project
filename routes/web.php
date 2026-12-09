@@ -30,14 +30,14 @@ Auth::routes([
 Route::get('/', "HomeController@index");
 
 Route::group(['middleware' => ['auth']], function() {
-    // Route::get('/dashboard', "HomeController@dashboard");
-    Route::get('/dashboard/summary', "HomeController@dashboardSummary");
+    Route::get('/dashboard/overview', "HomeController@dashboard");
     Route::get('/dashboard/businesses/status/{status}', "BusinessController@status");
     Route::get('/dashboard/businesses', "HomeController@dashboardBusinesses");
     Route::get('/dashboard/careers', "HomeController@dashboardCareers");
     Route::get('/dashboard/clients', "HomeController@dashboardClients");
     Route::get('/dashboard/awards', "HomeController@dashboardAwards");
     Route::get('/dashboard/managements', "HomeController@dashboardManagements");
+    Route::get('/dashboard/board-directors', "HomeController@dashboardBoardDirector");
     Route::get('/dashboard/news', "HomeController@dashboardNews");
     Route::get('/dashboard/users', "HomeController@dashboardUsers");
 
@@ -90,6 +90,16 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/managements/{id}/edit', "ManagementController@edit");
     Route::put('/managements/{id}', "ManagementController@update");
     Route::delete('/managements/{id}', "ManagementController@destroy");
+
+    Route::get('/board-directors/search', "BoardDirectorController@search");
+    Route::post('/board-directors/search', "BoardDirectorController@attemptSearch");
+    Route::get('/board-directors/sort', "BoardDirectorController@sort");
+    Route::post('/board-directors/sort', 'BoardDirectorController@storeSort');
+    Route::get('/board-directors/create', "BoardDirectorController@create");
+    Route::post('/board-directors', "BoardDirectorController@store");
+    Route::get('/board-directors/{id}/edit', "BoardDirectorController@edit");
+    Route::put('/board-directors/{id}', "BoardDirectorController@update");
+    Route::delete('/board-directors/{id}', "BoardDirectorController@destroy");
 
     Route::get('/news/search', "NewsController@search");
     Route::post('/news/search', "NewsController@attemptSearch");
