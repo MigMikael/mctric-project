@@ -161,7 +161,8 @@
     <link href="https://fonts.googleapis.com/css?family=Prompt" rel="stylesheet">
     <link rel="stylesheet" href="{{ URL::asset('vendor/bootstrap/css/bootstrap.min.css') }}">
     <!-- Start Dashboard CSS -->
-    <link href="{{ URL::asset('css/dashboard.css') }}?v={{ filemtime(public_path('css/dashboard.css')) }}" rel="stylesheet">
+    <link href="{{ URL::asset('css/dashboard.css') }}?v={{ filemtime(public_path('css/dashboard.css')) }}"
+        rel="stylesheet">
     <!-- Font Awesome CSS -->
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.0/css/all.css"
         integrity="sha384-lZN37f5QGtY3VHgisS14W3ExzMWZxybE1SJSEsQp9S+oqd12jhcu+A56Ebc1zFSJ" crossorigin="anonymous">
@@ -214,7 +215,8 @@
         <header class="bo-topbar">
             <div class="bo-topbar-left">
                 <button class="bo-mobile-toggle" id="dashboard-menu-toggle" type="button"
-                    aria-controls="dashboard-sidebar" aria-expanded="false" aria-label="เปิดเมนู"><i class="fas fa-bars" aria-hidden="true"></i></button>
+                    aria-controls="dashboard-sidebar" aria-expanded="false" aria-label="เปิดเมนู"><i class="fas fa-bars"
+                        aria-hidden="true"></i></button>
 
                 <div>
                     <div class="bo-topbar-title">ระบบจัดการเว็บไซต์ McTRIC</div>
@@ -222,7 +224,9 @@
             </div>
 
             <div class="bo-account">
-                <div class="bo-avatar" aria-hidden="true">M</div>
+                <div class="bo-avatar" aria-hidden="true">
+                    {{ mb_strtoupper(mb_substr(trim($dashboardUserName), 0, 1, 'UTF-8'), 'UTF-8') }}
+                </div>
                 <div class="bo-account-name">{{ $dashboardUserName }}</div>
             </div>
         </header>
@@ -289,7 +293,8 @@
                             {{ isset($inProgressCount) ? number_format($inProgressCount) : '—' }}
                         </div>
 
-                        <div class="bo-stat-link">ดูรายการโครงการ <i class="fas fa-arrow-right" aria-hidden="true"></i></div>
+                        <div class="bo-stat-link">ดูรายการโครงการ <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </div>
                     </a>
 
                     <a class="bo-stat" href="{{ url('/dashboard/businesses/status/complete') }}">
@@ -302,7 +307,8 @@
                             {{ isset($completeCount) ? number_format($completeCount) : '—' }}
                         </div>
 
-                        <div class="bo-stat-link">ดูรายการโครงการ <i class="fas fa-arrow-right" aria-hidden="true"></i></div>
+                        <div class="bo-stat-link">ดูรายการโครงการ <i class="fas fa-arrow-right"
+                                aria-hidden="true"></i></div>
                     </a>
                 </div>
 
@@ -344,8 +350,8 @@
                             </span>
                         </h2>
 
-                        <form class="bo-search" method="POST" action="{{ url('/' . $dashboardSection . '/search') }}"
-                            role="search">
+                        <form class="bo-search" method="POST"
+                            action="{{ url('/' . $dashboardSection . '/search') }}" role="search">
                             @csrf
 
                             <input type="search" name="query" value="{{ $dashboardSearch }}"
@@ -391,15 +397,32 @@
                                                 data_get($dashboardRow, 'position') ?:
                                                 'รายการ #' . $recordId;
 
-                                            if (in_array($dashboardSection, ['managements', 'board-directors', 'executive-committees'], true)) {
-                                                $useThaiName = app()->getLocale() === 'th'
-                                                    && filled(data_get($dashboardRow, 'first_name_th'))
-                                                    && filled(data_get($dashboardRow, 'last_name_th'));
+                                            if (
+                                                in_array(
+                                                    $dashboardSection,
+                                                    ['managements', 'board-directors', 'executive-committees'],
+                                                    true,
+                                                )
+                                            ) {
+                                                $useThaiName =
+                                                    app()->getLocale() === 'th' &&
+                                                    filled(data_get($dashboardRow, 'first_name_th')) &&
+                                                    filled(data_get($dashboardRow, 'last_name_th'));
                                                 $recordTitle = trim(
-                                                    data_get($dashboardRow, $useThaiName ? 'first_name_th' : 'first_name', '')
-                                                    . ' ' . data_get($dashboardRow, $useThaiName ? 'last_name_th' : 'last_name', '')
+                                                    data_get(
+                                                        $dashboardRow,
+                                                        $useThaiName ? 'first_name_th' : 'first_name',
+                                                        '',
+                                                    ) .
+                                                        ' ' .
+                                                        data_get(
+                                                            $dashboardRow,
+                                                            $useThaiName ? 'last_name_th' : 'last_name',
+                                                            '',
+                                                        ),
                                                 );
-                                                $recordTitle = $recordTitle !== '' ? $recordTitle : 'รายการ #' . $recordId;
+                                                $recordTitle =
+                                                    $recordTitle !== '' ? $recordTitle : 'รายการ #' . $recordId;
                                             }
 
                                             $recordEmail = data_get($dashboardRow, 'email');
@@ -421,12 +444,21 @@
                                                 $dashboardIsAdmin ||
                                                 ($dashboardUser && (string) $dashboardUser->id === (string) $recordId);
 
-                                            $recordCanDelete = !$recordIsUser || $dashboardIsAdmin;
+                                            $recordCanDelete =
+                                                !$recordIsUser ||
+                                                ($dashboardIsAdmin &&
+                                                    (string) $dashboardUser->id !== (string) $recordId);
 
                                             $recordViewUrl = null;
                                             $recordViewReason = 'ไม่มีหน้าดูข้อมูลสำหรับเมนูนี้';
 
-                                            if (in_array($dashboardSection, ['businesses', 'careers', 'clients', 'awards'], true)) {
+                                            if (
+                                                in_array(
+                                                    $dashboardSection,
+                                                    ['businesses', 'careers', 'clients', 'awards'],
+                                                    true,
+                                                )
+                                            ) {
                                                 $recordViewUrl = url('/' . $dashboardSection . '/' . $recordId);
                                             } elseif ($dashboardSection === 'news' && data_get($dashboardRow, 'slug')) {
                                                 $recordViewUrl = url('/news/' . data_get($dashboardRow, 'slug'));
@@ -437,7 +469,6 @@
                                             } elseif ($dashboardSection === 'executive-committees') {
                                                 $recordViewUrl = url('/about') . '#executive-committee-heading';
                                             }
-
                                         @endphp
 
                                         <tr>
@@ -462,7 +493,6 @@
                                                             @if ($recordIsUser && $recordEmail)
                                                                 {{ $recordEmail }}
                                                             @else
-
                                                             @endif
                                                         </div>
                                                     </div>
@@ -497,18 +527,19 @@
                                                 <div class="bo-row-actions">
                                                     @if ($recordId !== null)
                                                         @if (!in_array($dashboardSection, ['clients', 'users'], true))
-                                                        @if ($recordViewUrl)
-                                                            <a class="bo-button bo-button-small"
-                                                                href="{{ $recordViewUrl }}">
-                                                                ดูข้อมูล
-                                                            </a>
-                                                        @else
-                                                            <button class="bo-button bo-button-small" type="button"
-                                                                disabled title="{{ $recordViewReason }}"
-                                                                aria-label="ดูข้อมูล: {{ $recordViewReason }}">
-                                                                ดูข้อมูล
-                                                            </button>
-                                                        @endif
+                                                            @if ($recordViewUrl)
+                                                                <a class="bo-button bo-button-small"
+                                                                    href="{{ $recordViewUrl }}">
+                                                                    ดูข้อมูล
+                                                                </a>
+                                                            @else
+                                                                <button class="bo-button bo-button-small"
+                                                                    type="button" disabled
+                                                                    title="{{ $recordViewReason }}"
+                                                                    aria-label="ดูข้อมูล: {{ $recordViewReason }}">
+                                                                    ดูข้อมูล
+                                                                </button>
+                                                            @endif
                                                         @endif
                                                         @if ($recordCanEdit)
                                                             <a class="bo-button bo-button-small"
@@ -531,7 +562,6 @@
                                                                 </button>
                                                             </form>
                                                         @endif
-
                                                     @endif
                                                 </div>
                                             </td>
@@ -544,7 +574,8 @@
                         <div class="bo-pagination">
                             <div class="bo-pagination-summary">
                                 @if ($dashboardHasPagination)
-                                    แสดง {{ number_format($dashboardRows->firstItem()) }}–{{ number_format($dashboardRows->lastItem()) }}
+                                    แสดง
+                                    {{ number_format($dashboardRows->firstItem()) }}–{{ number_format($dashboardRows->lastItem()) }}
                                     จากทั้งหมด {{ number_format($dashboardTotal) }} รายการ
                                 @else
                                     แสดงทั้งหมด {{ number_format($dashboardTotal) }} รายการ

@@ -99,6 +99,12 @@ class UsersController extends Controller
     {
         abort_unless(auth()->user()->email === 'admin@gmail.com', 403);
 
+        abort_if(
+            (string) auth()->id() === (string) $id,
+            403,
+            'ไม่สามารถลบบัญชีของตนเองได้'
+        );
+
         $user = User::findOrFail($id);
         $user->delete();
 
