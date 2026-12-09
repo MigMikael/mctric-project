@@ -11,21 +11,6 @@ use Illuminate\Support\Facades\DB;
 class BoardDirectorController extends Controller
 {
     use ImageTrait;
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
-     */
-    public function index()
-    {
-        $boardDirectors = BoardDirector::where('display', true)
-            ->orderBy('priority', 'asc')
-            ->get();
-
-        return view('boardDirectors.index', [
-            'boardDirectors' => $boardDirectors
-        ]);
-    }
 
     public function search(Request $request)
     {
@@ -45,17 +30,8 @@ class BoardDirectorController extends Controller
             ->appends(['query' => $query]);
 
         return view('dashboard', [
-            'businesses' => [],
-            'clients' => [],
-            'awards' => [],
-            'careers' => [],
-            'management' => [],
             'boardDirectors' => $boardDirectors,
-            'news' => [],
-            'users' => [],
             'activeTab' => 'board-directors',
-            'inProgressCount' => null,
-            'completeCount' => null,
             'search' => $query
         ]);
     }

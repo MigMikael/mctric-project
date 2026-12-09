@@ -11,21 +11,6 @@ use Illuminate\Support\Facades\DB;
 class ManagementController extends Controller
 {
     use ImageTrait;
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
-     */
-    public function index()
-    {
-        $managements = Management::where('display', true)
-            ->orderBy('priority', 'asc')
-            ->get();
-
-        return view('managements.index', [
-            'managements' => $managements
-        ]);
-    }
 
     public function search(Request $request)
     {
@@ -45,16 +30,8 @@ class ManagementController extends Controller
             ->appends(['query' => $query]);
 
         return view('dashboard', [
-            'businesses' => [],
-            'clients' => [],
-            'awards' => [],
-            'careers' => [],
             'managements' => $managements,
-            'news' => [],
-            'users' => [],
             'activeTab' => 'managements',
-            'inProgressCount' => null,
-            'completeCount' => null,
             'search' => $query
         ]);
     }

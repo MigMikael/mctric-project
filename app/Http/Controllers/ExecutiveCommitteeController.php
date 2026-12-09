@@ -11,21 +11,6 @@ use Illuminate\Support\Facades\DB;
 class ExecutiveCommitteeController extends Controller
 {
     use ImageTrait;
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
-     */
-    public function index()
-    {
-        $executiveCommittees = ExecutiveCommittee::where('display', true)
-            ->orderBy('priority', 'asc')
-            ->get();
-
-        return view('executiveCommittees.index', [
-            'executiveCommittees' => $executiveCommittees
-        ]);
-    }
 
     public function search(Request $request)
     {
@@ -45,17 +30,8 @@ class ExecutiveCommitteeController extends Controller
             ->appends(['query' => $query]);
 
         return view('dashboard', [
-            'businesses' => [],
-            'clients' => [],
-            'awards' => [],
-            'careers' => [],
-            'management' => [],
             'executiveCommittees' => $executiveCommittees,
-            'news' => [],
-            'users' => [],
             'activeTab' => 'executive-committees',
-            'inProgressCount' => null,
-            'completeCount' => null,
             'search' => $query
         ]);
     }

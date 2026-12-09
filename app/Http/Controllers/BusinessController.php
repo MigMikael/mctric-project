@@ -9,7 +9,6 @@ use App\Category;
 use App\Image;
 use Illuminate\Http\Request;
 use App\Traits\ImageTrait;
-use function GuzzleHttp\Psr7\str;
 
 class BusinessController extends Controller
 {
@@ -169,15 +168,7 @@ class BusinessController extends Controller
             ->appends(['query' => $query]);
         return view('dashboard', [
             'businesses' => $businesses,
-            'clients' => [],
-            'awards' => [],
-            'careers' => [],
-            'managements' => [],
-            'news' => [],
-            'users' => [],
             'activeTab' => 'businesses',
-            'inProgressCount' => null,
-            'completeCount' => null,
             'search' => $query
         ]);
     }

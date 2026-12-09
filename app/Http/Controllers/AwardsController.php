@@ -30,16 +30,8 @@ class AwardsController extends Controller
                 ->paginate(10)
                 ->appends(['query' => $query]);
         return view('dashboard', [
-            'businesses' => [],
-            'clients' => [],
             'awards' => $awards,
-            'careers' => [],
-            'managements' => [],
-            'news' => [],
-            'users' => [],
             'activeTab' => 'awards',
-            'inProgressCount' => null,
-            'completeCount' => null,
             'search' => $query
         ]);
     }

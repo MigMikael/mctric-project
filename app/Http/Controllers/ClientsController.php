@@ -45,16 +45,8 @@ class ClientsController extends Controller
             ->appends(['query' => $query]);
 
         return view('dashboard', [
-            'businesses' => [],
             'clients' => $clients,
-            'awards' => [],
-            'careers' => [],
-            'managements' => [],
-            'news' => [],
-            'users' => [],
             'activeTab' => 'clients',
-            'inProgressCount' => null,
-            'completeCount' => null,
             'search' => $query
         ]);
     }

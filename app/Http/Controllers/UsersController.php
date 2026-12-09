@@ -24,16 +24,8 @@ class UsersController extends Controller
             ->appends(['query' => $query]);
 
         return view('dashboard', [
-            'businesses' => [],
-            'clients' => [],
-            'awards' => [],
-            'careers' => [],
-            'managements' => [],
-            'news' => [],
             'users' => $users,
             'activeTab' => 'users',
-            'inProgressCount' => null,
-            'completeCount' => null,
             'search' => $query
         ]);
     }

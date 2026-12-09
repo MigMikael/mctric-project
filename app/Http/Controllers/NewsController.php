@@ -33,16 +33,8 @@ class NewsController extends Controller
             ->appends(['query' => $query]);
 
         return view('dashboard', [
-            'businesses' => [],
-            'clients' => [],
-            'awards' => [],
-            'careers' => [],
-            'users' => [],
-            'managements' => [],
             'news' => $news,
             'activeTab' => 'news',
-            'inProgressCount' => null,
-            'completeCount' => null,
             'search' => $query
         ]);
     }

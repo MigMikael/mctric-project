@@ -32,16 +32,8 @@ class CareersController extends Controller
                 ->paginate(10)
                 ->appends(['query' => $query]);
         return view('dashboard', [
-            'businesses' => [],
-            'clients' => [],
-            'awards' => [],
             'careers' => $careers,
-            'managements' => [],
-            'news' => [],
-            'users' => [],
             'activeTab' => 'careers',
-            'inProgressCount' => null,
-            'completeCount' => null,
             'search' => $query
         ]);
     }
