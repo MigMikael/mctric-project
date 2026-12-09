@@ -2,12 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Awards;
+use App\BoardDirector;
 use App\Business;
 use App\Careers;
 use App\Clients;
-use App\Awards;
+use App\ExecutiveCommittee;
 use App\Management;
-use App\BoardDirector;
 use App\News;
 use App\User;
 
@@ -103,6 +104,19 @@ class HomeController extends Controller
         ]);
     }
 
+    public function dashboardExecutiveCommittee()
+    {
+        $executiveCommittees = ExecutiveCommittee::orderBy('priority', 'asc')
+            ->orderBy('id', 'asc')
+            ->paginate(10);
+
+        return view('dashboard', [
+            'executiveCommittees' => $executiveCommittees,
+            'activeTab' => 'executive-committees',
+            'search' => null,
+        ]);
+    }
+
     public function dashboardNews()
     {
         $news = News::orderBy('created_at', 'desc')
@@ -139,10 +153,16 @@ class HomeController extends Controller
             ->orderBy('id', 'asc')
             ->get();
 
+        $executiveCommittees = ExecutiveCommittee::where('display', true)
+            ->orderBy('priority', 'asc')
+            ->orderBy('id', 'asc')
+            ->get();
+
         return view('about', [
             'clients' => $clients,
             'managements' => $managements,
             'boardDirectors' => $boardDirectors,
+            'executiveCommittees' => $executiveCommittees,
         ]);
     }
 }

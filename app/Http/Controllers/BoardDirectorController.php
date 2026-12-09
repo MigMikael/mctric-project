@@ -246,8 +246,8 @@ class BoardDirectorController extends Controller
         }
 
         $mime = $imageInfo['mime'];
-        $fileName = 'management-profile.' . $extensions[$mime];
-        $temporaryPath = tempnam(sys_get_temp_dir(), 'management_');
+        $fileName = 'board-director-profile.' . $extensions[$mime];
+        $temporaryPath = tempnam(sys_get_temp_dir(), 'board_director_');
 
         if ($temporaryPath === false) {
             throw new \RuntimeException('Unable to create temporary image.');

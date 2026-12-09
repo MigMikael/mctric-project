@@ -38,6 +38,7 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/dashboard/awards', "HomeController@dashboardAwards");
     Route::get('/dashboard/managements', "HomeController@dashboardManagements");
     Route::get('/dashboard/board-directors', "HomeController@dashboardBoardDirector");
+    Route::get('/dashboard/executive-committees', "HomeController@dashboardExecutiveCommittee");
     Route::get('/dashboard/news', "HomeController@dashboardNews");
     Route::get('/dashboard/users', "HomeController@dashboardUsers");
 
@@ -100,6 +101,16 @@ Route::group(['middleware' => ['auth']], function() {
     Route::get('/board-directors/{id}/edit', "BoardDirectorController@edit");
     Route::put('/board-directors/{id}', "BoardDirectorController@update");
     Route::delete('/board-directors/{id}', "BoardDirectorController@destroy");
+
+    Route::get('/executive-committees/search', "ExecutiveCommitteeController@search");
+    Route::post('/executive-committees/search', "ExecutiveCommitteeController@attemptSearch");
+    Route::get('/executive-committees/sort', "ExecutiveCommitteeController@sort");
+    Route::post('/executive-committees/sort', 'ExecutiveCommitteeController@storeSort');
+    Route::get('/executive-committees/create', "ExecutiveCommitteeController@create");
+    Route::post('/executive-committees', "ExecutiveCommitteeController@store");
+    Route::get('/executive-committees/{id}/edit', "ExecutiveCommitteeController@edit");
+    Route::put('/executive-committees/{id}', "ExecutiveCommitteeController@update");
+    Route::delete('/executive-committees/{id}', "ExecutiveCommitteeController@destroy");
 
     Route::get('/news/search', "NewsController@search");
     Route::post('/news/search', "NewsController@attemptSearch");

@@ -116,6 +116,43 @@
             </div>
         </div>
     </section>
+        <section class="bg-white py-5" aria-labelledby="executive-committee-heading">
+        <div class="container">
+            <h2 id="executive-committee-heading" class="text-center section-title mb-4">
+                {{ __('messages.home.executiveCommitteeHeading') }}
+            </h2>
+            <div class="row justify-content-center">
+                @foreach ($executiveCommittees as $executiveCommittee)
+                    @php
+                        $useexecutiveCommitteeThai =
+                            app()->getLocale() === 'th' &&
+                            filled($executiveCommittee->first_name_th) &&
+                            filled($executiveCommittee->last_name_th) &&
+                            filled($executiveCommittee->job_title_th);
+
+                        $executiveCommitteeFirstName = $useexecutiveCommitteeThai
+                            ? $executiveCommittee->first_name_th
+                            : $executiveCommittee->first_name;
+                        $executiveCommitteeLastName = $useexecutiveCommitteeThai ? $executiveCommittee->last_name_th : $executiveCommittee->last_name;
+                        $executiveCommitteeJobTitle = $useexecutiveCommitteeThai ? $executiveCommittee->job_title_th : $executiveCommittee->job_title;
+                    @endphp
+                    <div class="col-6 col-md-4 col-lg-3 mb-4">
+                        <div class="text-center mb-3">
+                            @if ($executiveCommittee->image_id)
+                                <img class="img-fluid rounded mb-3" src="{{ url('image/show/' . $executiveCommittee->image_id) }}"
+                                    alt="{{ $executiveCommitteeFirstName }} {{ $executiveCommitteeLastName }}" width="600"
+                                    height="600" loading="lazy" style="width: 100%; max-width: 240px; height: auto;">
+                            @endif
+                            <h5 class="mb-1">
+                                {{ $executiveCommitteeFirstName }} {{ $executiveCommitteeLastName }}
+                            </h5>
+                            <p class="text-muted mb-0">{{ $executiveCommitteeJobTitle }}</p>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
     <section class="bg-light py-5" aria-labelledby="management-heading">
         <div class="container">
             <h2 id="management-heading" class="text-center section-title mb-4">

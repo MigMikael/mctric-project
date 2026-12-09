@@ -1,6 +1,6 @@
 @extends('app')
 
-@section('title', 'Sort Management')
+@section('title', 'Sort Board of Directors')
 
 @section('content')
     <header class="sub-title">
@@ -9,7 +9,7 @@
             <div class="d-flex h-100 text-center align-items-center">
                 <div class="w-100 text-white" style="z-index: 3">
                     <h1 class="text-ellipsis text-center">
-                        Sort Management
+                        Sort Board of Directors
                     </h1>
                 </div>
             </div>

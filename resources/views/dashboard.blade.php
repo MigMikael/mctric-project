@@ -28,15 +28,20 @@
             'icon' => 'fas fa-award',
             'description' => 'จัดการข้อมูลรางวัลและความสำเร็จ',
         ],
+        'board-directors' => [
+            'label' => 'คณะกรรมการบริษัท',
+            'icon' => 'fas fa-users',
+            'description' => 'จัดการข้อมูลและลำดับการแสดงคณะกรรมการบริษัท',
+        ],
+        'executive-committees' => [
+            'label' => 'คณะกรรมการบริหาร',
+            'icon' => 'fas fa-user-friends',
+            'description' => 'จัดการข้อมูลและลำดับการแสดงคณะกรรมการบริหาร',
+        ],
         'managements' => [
             'label' => 'คณะผู้บริหาร',
             'icon' => 'fas fa-user-tie',
             'description' => 'จัดการข้อมูลและลำดับการแสดงคณะผู้บริหาร',
-        ],
-        'board-directors' => [
-            'label' => 'คณะกรรมการบริษัท',
-            'icon' => 'fas fa-user-tie',
-            'description' => 'จัดการข้อมูลและลำดับการแสดงคณะกรรมการบริษัท',
         ],
         'news' => [
             'label' => 'ข่าวสาร',
@@ -90,6 +95,7 @@
         'awards' => 'image_id',
         'managements' => 'image_id',
         'board-directors' => 'image_id',
+        'executive-committees' => 'image_id',
         'news' => 'cover_image_id',
     ];
     $dashboardImageField = $dashboardImageFields[$dashboardSection] ?? null;
@@ -113,6 +119,9 @@
         case 'board-directors':
             $dashboardRows = $boardDirectors ?? [];
             break;
+        case 'executive-committees':
+            $dashboardRows = $executiveCommittees ?? [];
+            break;
         case 'news':
             $dashboardRows = $news ?? [];
             break;
@@ -128,7 +137,7 @@
     $dashboardSearch = $search ?? request()->query('query', '');
     $dashboardSearch = is_scalar($dashboardSearch) ? (string) $dashboardSearch : '';
 
-    $dashboardCanSort = in_array($dashboardSection, ['managements', 'board-directors'], true);
+    $dashboardCanSort = in_array($dashboardSection, ['managements', 'board-directors', 'executive-committees'], true);
 
     $dashboardHasPagination =
         is_object($dashboardRows) &&
@@ -382,7 +391,7 @@
                                                 data_get($dashboardRow, 'position') ?:
                                                 'รายการ #' . $recordId;
 
-                                            if (in_array($dashboardSection, ['managements', 'board-directors'], true)) {
+                                            if (in_array($dashboardSection, ['managements', 'board-directors', 'executive-committees'], true)) {
                                                 $useThaiName = app()->getLocale() === 'th'
                                                     && filled(data_get($dashboardRow, 'first_name_th'))
                                                     && filled(data_get($dashboardRow, 'last_name_th'));
@@ -425,6 +434,8 @@
                                                 $recordViewUrl = url('/about') . '#management-heading';
                                             } elseif ($dashboardSection === 'board-directors') {
                                                 $recordViewUrl = url('/about') . '#board-director-heading';
+                                            } elseif ($dashboardSection === 'executive-committees') {
+                                                $recordViewUrl = url('/about') . '#executive-committee-heading';
                                             }
 
                                         @endphp

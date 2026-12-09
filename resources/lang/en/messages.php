@@ -88,6 +88,8 @@ return [
 
         'boardDirectorHeading' => 'Board of Directors',
 
+        'executiveCommitteeHeading' => 'Executive Committee',
+
         'contactHeading' => 'Contact Us',
         'contactAddress' => 'Address',
         'contactAddressDesc' => '121/105 RS Tower Floor 39, Ratchadapisek Rd., Dindaeng, Bangkok 10400',

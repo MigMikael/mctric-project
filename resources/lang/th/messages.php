@@ -87,6 +87,8 @@ return [
 
         'boardDirectorHeading' => 'คณะกรรมการบริษัท',
 
+        'executiveCommitteeHeading' => 'คณะกรรมการบริหาร',
+
         'contactHeading' => 'ติดต่อเรา',
         'contactAddress' => 'ที่อยู่',
         'contactAddressDesc' => '121/105 อาคารอาร์เอส ทาวเวอร์ ชั้น 39 ถนนรัชดาภิเษก แขวงดินแดง เขตดินแดง กรุงเทพมหานคร 10400',
