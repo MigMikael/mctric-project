@@ -943,6 +943,18 @@ ul.multiselect-container {
   height: auto;
 }
 
+.news-content p {
+  margin-top: 0;
+  margin-bottom: 12px;
+  line-height: 1.7;
+}
+
+/* ลบ <br> ที่อยู่ติดกับรูปภาพเพื่อไม่ให้ดันรูปห่างเกินไป */
+.news-content img + br,
+.news-content br + img {
+  display: none;
+}
+
 @media only screen and (max-width: 992px) {
     .vision-wrapper > h2 {
         font-size: 1.5rem;
