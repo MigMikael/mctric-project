@@ -31,10 +31,12 @@
                     {{ $newsItem->created_at->copy()->timezone('Asia/Bangkok')->format('d/m/Y') }}
                 </div>
 
+                <!--
                 @if ($newsItem->cover_image_id)
                     <img src="{{ url('image/show/' . $newsItem->cover_image_id) }}" class="d-block w-100 rounded mb-4"
                         width="1280" height="720" style="height: auto;" alt="News Cover Image">
                 @endif
+                -->
 
                 <div class="news-content">
                     {!! $newsContent !!}
