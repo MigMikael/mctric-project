@@ -49,7 +49,7 @@
                                     <h3 class="card-title"> {{ $newsTitle }}</h3>
                                     <div class="card-footer">
                                         <span class="card-btn">
-                                            <a href="{{ url('news/' . $newsItem->slug) }}">
+                                            <a href="{{ url('news/' . $newsItem->slug) }}" class="stretched-link">
                                                 {{ __('messages.app.viewMore') }}
                                             </a>
                                             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
