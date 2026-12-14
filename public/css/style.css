@@ -938,6 +938,11 @@ ul.multiselect-container {
     width: 100px;
 }
 
+.news-content img {
+  width: 100%;
+  height: auto;
+}
+
 @media only screen and (max-width: 992px) {
     .vision-wrapper > h2 {
         font-size: 1.5rem;
