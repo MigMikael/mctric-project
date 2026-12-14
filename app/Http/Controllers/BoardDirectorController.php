@@ -111,7 +111,7 @@ class BoardDirectorController extends Controller
             'last_name_th' => 'required|string|max:255',
             'job_title_th' => 'required|string|max:255',
             'display' => 'required|boolean',
-            'cropped_image' => 'required|string',
+            'cropped_image' => 'nullable|string',
         ], [
             'cropped_image.required' => 'กรุณาอัปโหลดรูปโปรไฟล์',
             'cropped_image.string' => 'ข้อมูลรูปโปรไฟล์ไม่ถูกต้อง',
@@ -119,6 +119,10 @@ class BoardDirectorController extends Controller
 
         $croppedImage = $boardDirector['cropped_image'];
         unset($boardDirector['cropped_image']);
+
+        if (blank($croppedImage)) {
+            $croppedImage = $this->getPlaceholderDataUri(public_path('image/user-placeholder.png'));
+        }
 
         $image = $this->storeCropperImage($croppedImage);
         $boardDirector['image_id'] = $image->id;
@@ -263,5 +267,21 @@ class BoardDirectorController extends Controller
         if ($image->delete()) {
             \Illuminate\Support\Facades\Storage::disk('local')->delete($fileName);
         }
+    }
+
+    private function getPlaceholderDataUri(string $fullPath): string
+    {
+        if (!is_file($fullPath)) {
+            throw new \RuntimeException('Placeholder image not found at: ' . $fullPath);
+        }
+
+        $binary = file_get_contents($fullPath);
+        $mime = mime_content_type($fullPath) ?: 'image/png';
+
+        if ($binary === false) {
+            throw new \RuntimeException('Unable to read placeholder image.');
+        }
+
+        return 'data:' . $mime . ';base64,' . base64_encode($binary);
     }
 }

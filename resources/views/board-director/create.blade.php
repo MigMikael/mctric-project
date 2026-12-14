@@ -77,7 +77,7 @@
                                 <div class="col-md-12">
                                     <div class="mb-4 p-1 rounded">
                                         <div class="mb-1">
-                                            <label>Profile Image <span class="required">*</span></label>
+                                            <label>Profile Image</label>
                                         </div>
                                         <div class="input-group form-group">
                                             <label class="btn btn-outline-primary">
@@ -299,9 +299,6 @@
                 } else if (job_title_th === null || job_title_th === '') {
                     isOk = false;
                     messageError = "กรุณาระบุ ตำแหน่ง (TH)"
-                } else if (!croppedImageInput.value.trim()) {
-                    isOk = false;
-                    messageError = 'กรุณาอัปโหลดรูปโปรไฟล์';
                 }
 
                 if (isOk) {
