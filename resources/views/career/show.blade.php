@@ -26,7 +26,7 @@
                         </div>
                         <div class="card-footer text-center"
                             style="background-color: #FFFFFF !important; border-top: unset !important;">
-                            <a href="https://docs.google.com/forms/d/e/1FAIpQLScLzMQHHkAObKzT2A-SQ2L4QFRKwMB7gcjc13gP1Wb9C5IBeA/viewform"
+                            <a href="https://forms.cloud.microsoft/r/tS6pxJcv80"
                                 class="btn learn-more-btn">
                                 {{ __('messages.career.applyBtn') }}
                             </a>
